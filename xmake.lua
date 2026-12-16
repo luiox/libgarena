@@ -1,7 +1,7 @@
 -- libgarena：通用 Arena / 资源生命周期库（独立构建根）。
 --
 -- 依赖：
---   - libca（luiox-repo git 直连包）：core 为运行依赖；版本锁固定 0.0.16，
+--   - libca（luiox-repo git 直连包）：core 为运行依赖；版本锁固定 0.0.17，
 --     升级须显式换版。
 --   - gtest（xrepo，仅 --with_tests=y）。
 --
@@ -10,10 +10,11 @@
 -- 先执行：
 --   xmake repo --add luiox-repo https://github.com/luiox/luiox-repo.git
 
+set_version("0.0.6")
 set_languages("cxx17")
 add_rules("mode.debug", "mode.release")
 
-add_requires("libca 0.0.16", {configs = {modules = "core"}})
+add_requires("libca 0.0.17", {configs = {modules = "core"}})
 
 option("with_tests")
     set_default(false)
